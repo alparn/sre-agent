@@ -1,0 +1,12 @@
+groups:
+  - name: sre-agent-demo
+    rules:
+      - alert: DemoApiHighErrorRate
+        expr: sum(rate(demo_http_requests_total{service="api",status=~"5.."}[30s])) > 0
+        for: 10s
+        labels:
+          severity: P1
+          service: api
+        annotations:
+          summary: "Demo API is returning 5xx responses"
+          description: "The demo checkout endpoint is failing and should be investigated."

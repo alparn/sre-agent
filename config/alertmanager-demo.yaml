@@ -1,0 +1,14 @@
+global:
+  resolve_timeout: 1m
+
+route:
+  receiver: sre-agent
+  group_wait: 5s
+  group_interval: 15s
+  repeat_interval: 2m
+
+receivers:
+  - name: sre-agent
+    webhook_configs:
+      - url: http://sre-agent:8000/webhook/alertmanager
+        send_resolved: true

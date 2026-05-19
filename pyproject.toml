@@ -1,0 +1,60 @@
+[project]
+name = "sre-agent"
+version = "0.1.0"
+description = "Self-hosted, platform-agnostic SRE AI Agent."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Core
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.28",
+
+    # LLM
+    "litellm>=1.55",
+    "anthropic>=0.40",
+    "tiktoken>=0.8",
+
+    # Integrations
+    "composio-core>=0.7",
+
+    # Memory / Vault
+    "sqlite-vec>=0.1",
+    "watchfiles>=1.0",
+
+    # Scheduling
+    "apscheduler>=3.10",
+
+    # Utils
+    "pyyaml>=6.0",
+    "gitpython>=3.1",
+    "structlog>=24.4",
+    "rich>=13.9",
+]
+
+[project.optional-dependencies]
+semantic-search = [
+    "sentence-transformers>=3.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "respx>=0.22",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

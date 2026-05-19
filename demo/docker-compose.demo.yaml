@@ -1,0 +1,36 @@
+services:
+  prometheus:
+    volumes:
+      - ./config/prometheus-demo.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./config/demo-alerts.yaml:/etc/prometheus/demo-alerts.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - alertmanager
+
+  alertmanager:
+    volumes:
+      - ./config/alertmanager-demo.yaml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+
+  sre-agent:
+    environment:
+      COMPOSIO_API_KEY: ${COMPOSIO_API_KEY:-demo-key}
+      SRE_AGENT_CONFIG_PATH: /app/config/demo-config.yaml
+    depends_on:
+      demo-service:
+        condition: service_started
+
+  demo-service:
+    build:
+      context: .
+    command: ["uvicorn", "demo.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    environment:
+      DEMO_LOKI_URL: http://loki:3100
+      DEMO_OTLP_HTTP_URL: http://otel-collector:4318
+    depends_on:
+      loki:
+        condition: service_started
+      otel-collector:
+        condition: service_started

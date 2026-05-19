@@ -1,0 +1,9 @@
+# Repository maintainers
+* @alparn
+
+# Security-sensitive areas
+/src/agent/approval_gate.py @alparn
+/src/tools/act/ @alparn
+/src/integrations/ @alparn
+/config/ @alparn
+/.github/workflows/ @alparn

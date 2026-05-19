@@ -98,8 +98,7 @@ class TraceBottleneckTool(Tool):
         spans = [span for span in trace.spans if span.duration_ms is not None]
         spans = sorted(spans, key=lambda span: span.duration_ms or 0, reverse=True)
         return [
-            TraceBottleneckTool._span_summary(span, trace.duration_ms)
-            for span in spans[:limit]
+            TraceBottleneckTool._span_summary(span, trace.duration_ms) for span in spans[:limit]
         ]
 
     @staticmethod

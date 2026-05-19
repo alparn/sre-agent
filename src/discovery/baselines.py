@@ -47,7 +47,7 @@ DEFAULT_METRIC_QUERIES: dict[str, str] = {
         '/ clamp_min(sum(rate(http_requests_total{{service="{service}"}}[5m])), 1)'
     ),
     "latency_ms": (
-        'histogram_quantile(0.95, '
+        "histogram_quantile(0.95, "
         'sum(rate(http_request_duration_seconds_bucket{{service="{service}"}}[5m])) by (le)) * 1000'
     ),
     "rps": 'sum(rate(http_requests_total{{service="{service}"}}[5m]))',
@@ -256,9 +256,7 @@ class BaselineDiscovery:
     @staticmethod
     def _rank_bucket_means(buckets: dict[int, list[float]]) -> list[tuple[int, float]]:
         means = [
-            (bucket, sum(values) / len(values))
-            for bucket, values in buckets.items()
-            if values
+            (bucket, sum(values) / len(values)) for bucket, values in buckets.items() if values
         ]
         return sorted(means, key=lambda item: item[1])
 

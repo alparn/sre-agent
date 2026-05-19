@@ -97,11 +97,7 @@ def build_app_state(config_path: str | Path | None = None) -> AppState:
             embedding_model=settings.vault.embedding_model,
         ),
     )
-    composio_client = (
-        create_composio_client(settings.composio)
-        if settings.composio.tools
-        else None
-    )
+    composio_client = create_composio_client(settings.composio) if settings.composio.tools else None
     if composio_client is not None:
         tool_registry.register_many(create_composio_tools(composio_client, settings.composio.tools))
     tool_registry.register_many(
@@ -120,7 +116,9 @@ def build_app_state(config_path: str | Path | None = None) -> AppState:
         token_budget=token_budget,
         approval_gate=ApprovalGate.from_settings(settings, tool_registry),
         notification_tool_name="slack_send_message",
-        notification_args_builder=create_llm_failure_notification_builder(settings.approval.channel),
+        notification_args_builder=create_llm_failure_notification_builder(
+            settings.approval.channel
+        ),
     )
     discovery_scheduler = (
         create_discovery_scheduler(settings, observability_backend)
@@ -146,10 +144,7 @@ def create_llm_failure_notification_builder(
     def build_llm_failure_notification_args(trigger: Trigger, error: Exception) -> dict[str, Any]:
         return {
             "channel": channel,
-            "text": (
-                f"SRE agent LLM failure for `{trigger.title}` "
-                f"({trigger.severity}): {error}"
-            ),
+            "text": (f"SRE agent LLM failure for `{trigger.title}` ({trigger.severity}): {error}"),
             "metadata": {"incident_id": trigger.id, "source": trigger.source},
         }
 

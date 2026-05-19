@@ -39,9 +39,7 @@ class TokenBudgetConfig(BaseModel):
         """Ensure staged compression thresholds are monotonic."""
 
         if not (
-            self.rule_compress_threshold
-            < self.llm_summarize_threshold
-            < self.vault_evict_threshold
+            self.rule_compress_threshold < self.llm_summarize_threshold < self.vault_evict_threshold
         ):
             msg = "Compression thresholds must be ordered: rule < llm < vault"
             raise ValueError(msg)

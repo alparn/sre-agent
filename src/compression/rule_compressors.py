@@ -319,10 +319,7 @@ class RuleBasedCompressor:
             if not isinstance(item, Mapping):
                 continue
             name = str(
-                item.get("query")
-                or item.get("name")
-                or item.get("metric")
-                or f"series_{index}",
+                item.get("query") or item.get("name") or item.get("metric") or f"series_{index}",
             )
             raw_points = item.get("points") or item.get("values")
             if isinstance(raw_points, Sequence) and not isinstance(raw_points, str):

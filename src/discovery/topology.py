@@ -223,8 +223,7 @@ class TopologyDiscovery:
         ]
         alert_lines = [
             f"- {alert.labels.get('alertname', 'unnamed alert')} "
-            f"({alert.status})"
-            + self._service_link_suffix(alert.service)
+            f"({alert.status})" + self._service_link_suffix(alert.service)
             for alert in alerts
         ]
         deployment_lines = [
@@ -256,8 +255,7 @@ class TopologyDiscovery:
         if not dependencies:
             return ""
         linked = ", ".join(
-            f"[[services/{slugify(dependency)}|{dependency}]]"
-            for dependency in dependencies
+            f"[[services/{slugify(dependency)}|{dependency}]]" for dependency in dependencies
         )
         return f" calls {linked}"
 

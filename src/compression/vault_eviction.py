@@ -48,8 +48,7 @@ class VaultEvictor:
         incident_slug = slugify(context.trigger.id)
         title = f"Cold context for {context.trigger.title} steps {first_step}-{last_step}"
         relative_path = (
-            f"agent-notes/compression/{incident_slug}/"
-            f"steps-{first_step}-{last_step}-{timestamp}.md"
+            f"agent-notes/compression/{incident_slug}/steps-{first_step}-{last_step}-{timestamp}.md"
         )
         payload = {
             "incident": context.trigger.model_dump(mode="json"),

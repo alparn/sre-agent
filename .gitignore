@@ -29,7 +29,7 @@ env/
 .vscode/
 
 # Agent runtime artifacts
-vault/
+/vault/
 *.sqlite
 *.sqlite3
 *.db

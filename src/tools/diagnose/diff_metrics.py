@@ -96,9 +96,7 @@ class DiffMetricsTool(Tool):
                         before_values=[
                             point.value for point in flatten_metric_points(before_series)
                         ],
-                        after_values=[
-                            point.value for point in flatten_metric_points(after_series)
-                        ],
+                        after_values=[point.value for point in flatten_metric_points(after_series)],
                     ),
                 )
         except Exception as error:

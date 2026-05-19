@@ -24,7 +24,7 @@ DEFAULT_SERVICE_METRIC_QUERIES: dict[str, str] = {
         '/ clamp_min(sum(rate(http_requests_total{{service="{service}"}}[5m])), 1)'
     ),
     "latency_ms": (
-        'histogram_quantile(0.95, '
+        "histogram_quantile(0.95, "
         'sum(rate(http_request_duration_seconds_bucket{{service="{service}"}}[5m])) by (le)) '
         "* 1000"
     ),
@@ -37,8 +37,7 @@ def service_metric_queries(service: str) -> list[str]:
 
     escaped = escape_label_value(service)
     return [
-        template.format(service=escaped)
-        for template in DEFAULT_SERVICE_METRIC_QUERIES.values()
+        template.format(service=escaped) for template in DEFAULT_SERVICE_METRIC_QUERIES.values()
     ]
 
 
@@ -51,12 +50,7 @@ def escape_label_value(value: str) -> str:
 def flatten_metric_points(series: Iterable[MetricSeries]) -> list[MetricPoint]:
     """Return all finite points sorted by timestamp."""
 
-    points = [
-        point
-        for item in series
-        for point in item.points
-        if math.isfinite(point.value)
-    ]
+    points = [point for item in series for point in item.points if math.isfinite(point.value)]
     return sorted(points, key=lambda point: point.timestamp)
 
 

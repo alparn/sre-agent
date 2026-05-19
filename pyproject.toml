@@ -10,7 +10,7 @@ dependencies = [
     "uvicorn>=0.32",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
-    "httpx>=0.28",
+    "httpx>=0.28.1",
 
     # LLM
     "litellm>=1.55",
